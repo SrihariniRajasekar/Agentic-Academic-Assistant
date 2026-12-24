@@ -1,35 +1,93 @@
-# Agentic Academic Assistant
+# 🎓 Agentic Academic Assistant
 
-A study assistant that answers from your course notes (RAG), your grades (SQL)
-and your deadlines, using a LangGraph agent that calls tools over MCP.
+A chatbot for students. Ask a question in plain English and it looks in the right place for the answer:
+your **course notes**, your **grades** or your **deadlines**.
+
+## What you can ask
+
+| You ask | It looks in |
+|---|---|
+| "Explain normalization from my notes" | Your uploaded notes (and tells you the file and page) |
+| "What's my CGPA and my weakest subject?" | Your grades database |
+| "What's due in the next two weeks?" | Your deadline list |
+
+## Features
+
+- 💬 Chat that types out answers live and remembers the conversation
+- 📄 Upload your own notes (PDF, text or Markdown)
+- ⏰ Add and delete deadlines
+- 📊 Dashboard with CGPA, grade points, deadlines and usage
+
+<!--
+## Screenshots
+
+Put the images in a "screenshots" folder, then delete the two comment lines around this section.
+
+![Home](screenshots/home.png)
+![Chat](screenshots/chat.png)
+![Dashboard](screenshots/dashboard.png)
+-->
+
+## How it works
+
+1. You type a question.
+2. An AI agent decides which tool it needs. It can use more than one.
+3. The tool fetches the information.
+4. The AI writes the answer using what was found.
 
 ```
-Next.js UI --SSE--> FastAPI --> LangGraph agent <--> Groq LLM
-                       |              | MCP (stdio)
-                    MongoDB       MCP server
-                (history, stats)   |- search_notes       -> Chroma
-                                   |- query_academic_db  -> Postgres
-                                   |- calc_cgpa          -> Postgres
-                                   |- check_deadline     -> deadlines.json
+You → Web app → Backend → AI agent → Tools → Notes / Grades / Deadlines
 ```
 
-## Run it (Windows, PowerShell)
+## Built with
 
-Needs Python 3.12 and Node.js LTS.
+| Part | Technology |
+|---|---|
+| Web app | Next.js, React, Tailwind CSS |
+| Backend | Python, FastAPI |
+| AI agent | LangGraph, with a language model hosted on Groq |
+| Connecting tools | MCP (Model Context Protocol) |
+| Searching notes | Chroma and HuggingFace embeddings |
+| Grades | PostgreSQL |
+| Chat history | MongoDB |
+
+## Run it on your computer (Windows)
+
+**You need:** [Python 3.12](https://www.python.org/downloads/), [Node.js](https://nodejs.org/),
+a free [Groq API key](https://console.groq.com/keys) and a MongoDB database
+([Atlas](https://www.mongodb.com/atlas) has a free tier). PostgreSQL is optional:
+without it, a local file is used.
+
+### 1. Download the project
+
+```powershell
+git clone https://github.com/SrihariniRajasekar/Agentic-Academic-Assistant.git
+cd Agentic-Academic-Assistant
+```
+
+### 2. Set up the backend
 
 ```powershell
 cd backend
 py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-# first time only: copy .env.example .env   (then fill it in)
-python check_setup.py
-python seed_data.py
-python -m app.ingest_notes
-uvicorn app.main:app --port 8000
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+copy .env.example .env
 ```
 
-Second terminal:
+Open `.env`, add your `GROQ_API_KEY` and `MONGO_URI`, and save. Then run:
+
+```powershell
+.\.venv\Scripts\python.exe check_setup.py
+.\.venv\Scripts\python.exe seed_data.py
+.\.venv\Scripts\python.exe -m app.ingest_notes
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000
+```
+
+`seed_data.py` adds **sample** grades. Edit that file to use your own.
+
+### 3. Start the web app
+
+Open a second terminal in the project folder:
 
 ```powershell
 cd frontend
@@ -37,19 +95,10 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000
+Now open **http://localhost:3000** 🎉
 
-## Deploy
+## Good to know
 
-- Backend (Render or Railway): root `backend`, build `pip install -r requirements.txt`,
-  start `python seed_data.py && python -m app.ingest_notes && uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
-  Set the `.env` variables, `APP_PASSWORD`, `ALLOWED_ORIGINS` and `PYTHON_VERSION`.
-  The embedding model needs a lot of memory; very small instances may crash.
-  Uploaded notes, Chroma data and deadlines are lost on redeploy unless you attach a disk.
-- Frontend (Vercel): root `frontend`, set `NEXT_PUBLIC_API_URL` to the backend URL.
-
-## Limits
-
-- One shared password, not per-user accounts. Single student.
-- The SQL tool accepts one SELECT and runs it read-only on Postgres. For real data,
-  also give it a database user that only has SELECT on `courses` and `grades`.
+- Made for one student. There are no separate user accounts.
+- Your `.env` file holds secret keys. Never upload it.
+- It is not deployed online yet.
