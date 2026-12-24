@@ -97,8 +97,19 @@ npm run dev
 
 Now open **http://localhost:3000** 🎉
 
+Website:
+
+<img width="956" height="472" alt="image" src="https://github.com/user-attachments/assets/0f2906a2-6a02-4aaa-86ca-d888e55f71c2" />
+
+<img width="956" height="467" alt="image" src="https://github.com/user-attachments/assets/ce2f45a3-c0a0-4e46-813d-3c23b14bea69" />
+
+<img width="959" height="470" alt="image" src="https://github.com/user-attachments/assets/627e3e73-3192-4c97-bc86-099314e366b8" />
+
+<img width="959" height="467" alt="image" src="https://github.com/user-attachments/assets/c92d469c-8f82-40eb-8faf-77b89528424c" />
+
+
+
 ## Good to know
 
 - Made for one student. There are no separate user accounts.
-- Your `.env` file holds secret keys. Never upload it.
 - It is not deployed online yet.
