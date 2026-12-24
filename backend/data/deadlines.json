@@ -1,0 +1,22 @@
+[
+  {
+    "course_code": "BCSE301L",
+    "title": "Software Engineering — Design Doc Submission",
+    "due_date": "2026-09-05"
+  },
+  {
+    "course_code": "BBIT418L",
+    "title": "Bioinformatics Lab — Assignment 3",
+    "due_date": "2026-09-08"
+  },
+  {
+    "course_code": "BCSE497J",
+    "title": "Capstone — Milestone Review",
+    "due_date": "2026-09-20"
+  },
+  {
+    "course_code": "BCSE497J",
+    "title": "Capstone- final review",
+    "due_date": "2027-01-11"
+  }
+]
